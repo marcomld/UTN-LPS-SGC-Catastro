@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+    <properties/>
+    <struct>
+        <and abstract="true" mandatory="true" name="SGC_System">
+            <and abstract="true" mandatory="true" name="Core_Services">
+                <feature mandatory="true" name="Auth_Roles"/>
+                <feature mandatory="true" name="Spatial_DB"/>
+                <feature mandatory="true" name="Owners_Mgmt"/>
+                <feature mandatory="true" name="Certificates"/>
+                <feature mandatory="true" name="Delta_Audit"/>
+                <feature mandatory="true" name="Export_Reports"/>
+            </and>
+            <and abstract="true" mandatory="true" name="Cadastral_Form">
+                <feature mandatory="true" name="Basic_Data"/>
+                <feature mandatory="true" name="Domain_Transfers"/>
+                <feature name="Propiedad_Horizontal"/>
+            </and>
+            <alt abstract="true" name="GIS_Viewer">
+                <feature name="Basic_OSM"/>
+                <feature name="Advanced_ArcGIS"/>
+            </alt>
+            <alt abstract="true" mandatory="true" name="Valuation_Engine">
+                <feature name="MIDUVI_Standard"/>
+                <feature name="COOTAD_Local"/>
+            </alt>
+            <and abstract="true" name="Billing_Payments">
+                <feature name="SRI_Invoicing"/>
+                <feature name="Payment_Gateway"/>
+            </and>
+            <alt abstract="true" mandatory="true" name="Deployment">
+                <feature name="OnPremise"/>
+                <feature name="Cloud_Azure"/>
+            </alt>
+        </and>
+    </struct>
+    <constraints>
+        <rule>
+            <imp>
+                <var>Payment_Gateway</var>
+                <var>SRI_Invoicing</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Payment_Gateway</var>
+                <var>Cloud_Azure</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Advanced_ArcGIS</var>
+                <var>Cloud_Azure</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Basic_OSM</var>
+                <var>MIDUVI_Standard</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Propiedad_Horizontal</var>
+                <var>Advanced_ArcGIS</var>
+            </imp>
+        </rule>
+    </constraints>
+</featureModel>
